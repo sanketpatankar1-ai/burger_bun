@@ -1,0 +1,28 @@
+{
+  "name": "uniq-burger",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "offline": "node offline.mjs",
+    "test": "node geometry.test.mjs && node test.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0",
+    "@types/three": "0.168.0",
+    "gsap": "3.12.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.168.0",
+    "typescript": "5.6.2",
+    "vite": "5.4.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5",
+    "jsdom": "30.1.2"
+  }
+}

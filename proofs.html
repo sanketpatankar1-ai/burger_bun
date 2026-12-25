@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniq Burger • Before and after</title>
+<style>
+body{background:#251713;color:#ffecd3;font:16px system-ui;margin:2vw}
+img{display:block;width:100%}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vw}
+figure{margin:0}a{display:block;color:inherit;text-decoration:none;padding:.5em 0}h1{font-size:clamp(22px,3vw,40px);margin:0}
+body:has(figure:nth-child(4)) label{display:none}
+</style>
+<h1>Uniq Burger</h1>
+<p>Desktop comparison · 1280 × 720</p>
+<label>Screenshot data <textarea></textarea></label><main></main>
+<script>
+const entry=document.querySelector("textarea")
+const labels=["Burger · Before","Burger · After","Hero · Before","Hero · After"]
+function display(data){
+const n=document.images.length
+if(n>=4||!data.startsWith('/9j/'))return
+const figure=document.createElement("figure"),img=new Image()
+img.alt=labels[n]
+img.src='data:image/jpeg;base64,'+data
+const a=document.createElement("a")
+a.href=img.src
+a.download=['burger-before','burger-after','hero-before','hero-after'][n]+'.jpg'
+a.textContent=img.alt
+figure.append(a,img)
+document.querySelector("main").append(figure)
+}
+for(let i=0;i<4;i++)display(localStorage.getItem('uniq-comparison-'+i)||'')
+entry.oninput=()=>{
+const n=document.images.length
+display(entry.value)
+if(document.images.length>n)localStorage.setItem('uniq-comparison-'+n,entry.value)
+entry.value=""
+}
+</script>
